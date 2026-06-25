@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>✨ قائمة مهامي الذكية</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- رأس التطبيق -->
+        <header class="app-header">
+            <div class="header-content">
+                <h1>
+                    <span class="logo-icon">✅</span>
+                    مهامي الذكية
+                </h1>
+                <button id="themeToggle" class="theme-btn" title="تغيير الوضع">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+            <p class="subtitle">نظّم يومك بذكاء 🚀</p>
+        </header>
+
+        <!-- شريط التقدم -->
+        <div class="progress-section">
+            <div class="progress-info">
+                <span class="progress-label">تقدم الإنجاز</span>
+                <span class="progress-text">0%</span>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" style="width: 0%"></div>
+            </div>
+        </div>
+
+        <!-- إضافة مهمة -->
+        <div class="add-section">
+            <div class="input-group">
+                <input 
+                    type="text" 
+                    id="taskInput" 
+                    class="task-input"
+                    placeholder="✍️ ماذا تريد أن تنجز اليوم؟"
+                    maxlength="100"
+                >
+                <select id="categorySelect" class="category-select">
+                    <option value="personal">👤 شخصي</option>
+                    <option value="work">💼 عمل</option>
+                    <option value="study">📚 دراسة</option>
+                </select>
+                <button id="addBtn" class="add-btn">
+                    <i class="fas fa-plus"></i>
+                    إضافة
+                </button>
+            </div>
+        </div>
+
+        <!-- البحث والفلترة -->
+        <div class="controls-section">
+            <div class="search-group">
+                <i class="fas fa-search search-icon"></i>
+                <input 
+                    type="text" 
+                    id="searchInput" 
+                    class="search-input"
+                    placeholder="🔍 بحث في المهام..."
+                >
+            </div>
+            <div class="filter-group">
+                <button class="filter-btn active" data-filter="all">
+                    <i class="fas fa-list"></i>
+                    الكل
+                </button>
+                <button class="filter-btn" data-filter="active">
+                    <i class="fas fa-clock"></i>
+                    النشطة
+                </button>
+                <button class="filter-btn" data-filter="completed">
+                    <i class="fas fa-check-circle"></i>
+                    المكتملة
+                </button>
+            </div>
+        </div>
+
+        <!-- قائمة المهام -->
+        <div class="tasks-container" id="tasksContainer">
+            <ul id="taskList" class="task-list">
+                <!-- المهام راح تظهر هنا -->
+            </ul>
+            <div id="emptyState" class="empty-state">
+                <i class="fas fa-clipboard-list empty-icon"></i>
+                <p>لا توجد مهام بعد</p>
+                <span>ابدأ بإضافة مهمتك الأولى 🎯</span>
+            </div>
+        </div>
+
+        <!-- تذييل -->
+        <footer class="app-footer">
+            <div class="stats">
+                <span class="stat-item">
+                    <i class="fas fa-tasks"></i>
+                    <span id="totalTasks">0</span> مهمة
+                </span>
+                <span class="stat-item">
+                    <i class="fas fa-check"></i>
+                    <span id="completedTasks">0</span> مكتملة
+                </span>
+            </div>
+            <button id="clearCompleted" class="clear-btn">
+                <i class="fas fa-trash-alt"></i>
+                مسح المكتملة
+            </button>
+        </footer>
+    </div>
+
+    <!-- إشعار -->
+    <div id="notification" class="notification"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
